@@ -21,12 +21,29 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-DEBUG"
+            // Debug/Staging base URL – swap with your own mock or staging script ID
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://script.google.com/macros/s/DEBUG_SCRIPT_ID/\""
+            )
+            resValue("string", "app_name", "StudentApp Debug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://script.google.com/macros/s/DEBUG_SCRIPT_ID/\""
+            )
+            resValue("string", "app_name", "StudentApp")
         }
     }
     compileOptions {
@@ -35,6 +52,13 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+        resValues = true
+    }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
     }
 }
 
