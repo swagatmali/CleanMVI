@@ -1,14 +1,13 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt.android)
     alias(libs.plugins.legacy.kapt)
 }
 
 android {
     namespace = "com.swagatmali.cleanmvi"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.swagatmali.cleanmvi"
@@ -81,6 +80,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     implementation(libs.bundles.hilt)
+    kapt(libs.hilt.android.compiler)
     implementation(libs.bundles.retrofit)
     implementation(libs.kotlinx.coroutines.android)
 }
