@@ -15,10 +15,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -35,7 +33,7 @@ import com.swagatmali.cleanmvi.domain.model.Student
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudentScreen(
-    modifier: Modifier, viewModel: StudentViewModel = hiltViewModel()
+    viewModel: StudentViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Scaffold(
@@ -46,7 +44,7 @@ fun StudentScreen(
         }
     ) { paddingValues ->
         Box(
-            modifier = modifier
+            modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize()
         ) {
@@ -89,7 +87,7 @@ fun StudentList(students: List<Student>) {
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(students) { student ->
@@ -104,34 +102,27 @@ fun StudentCard(student: Student) {
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Surface(shape = MaterialTheme.shapes.small) {
-                Text(
-                    text = "Roll No: ${student.rollNumber}",
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-
-            HorizontalDivider()
+        Column(modifier = Modifier.padding(8.dp)) {
+            StudentInfoRow(
+                label = "Roll No : ",
+                value = student.rollNumber.toString()
+            )
 
             // First Name
             StudentInfoRow(
-                label = "First Name",
+                label = "First Name : ",
                 value = student.firstName
             )
 
             // Last Name
             StudentInfoRow(
-                label = "Last Name",
+                label = "Last Name : ",
                 value = student.lastName
             )
 
             // Mobile Number
             StudentInfoRow(
-                label = "Mobile",
+                label = "Mobile : ",
                 value = student.mobileNumber.toString()
             )
         }
@@ -148,10 +139,10 @@ fun StudentInfoRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
+        Row {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline
             )
             Text(
