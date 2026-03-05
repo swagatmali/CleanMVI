@@ -23,7 +23,7 @@ class StudentViewModel @Inject constructor(
         processIntent(StudentIntent.LoadingStudents)
     }
 
-    private fun processIntent(intent: StudentIntent) {
+    fun processIntent(intent: StudentIntent) {
         when (intent) {
             StudentIntent.LoadingStudents -> fetchStudents()
             StudentIntent.RefreshStudents -> fetchStudents()
