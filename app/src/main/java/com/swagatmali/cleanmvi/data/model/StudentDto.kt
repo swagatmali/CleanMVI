@@ -10,7 +10,7 @@ data class StudentDto(
     val firstName: String,
     @SerializedName("lastName")
     val lastName: String,
-    @SerializedName("rollNumber")
+    @SerializedName("mobileNumber")
     val mobileNumber: Long,
 )
 
@@ -22,4 +22,3 @@ fun StudentDto.toDomain(): Student {
         mobileNumber = mobileNumber
     )
 }
-

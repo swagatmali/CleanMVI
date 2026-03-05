@@ -27,7 +27,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"https://script.google.com/macros/s/DEBUG_SCRIPT_ID/\""
+                "\"https://script.google.com/macros/s/AKfycbyGV9u_jFL4kfrytOOp7Q7H-A9npwIb2OT-XzThz_eYWImNoUbOBOEeBVm7rOBG7xlsHQ/\""
             )
             resValue("string", "app_name", "StudentApp Debug")
         }
@@ -40,7 +40,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"https://script.google.com/macros/s/DEBUG_SCRIPT_ID/\""
+                "\"https://script.google.com/macros/s/AKfycbyGV9u_jFL4kfrytOOp7Q7H-A9npwIb2OT-XzThz_eYWImNoUbOBOEeBVm7rOBG7xlsHQ/\""
             )
             resValue("string", "app_name", "StudentApp")
         }
